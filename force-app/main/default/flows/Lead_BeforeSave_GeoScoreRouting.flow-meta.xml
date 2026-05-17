@@ -456,6 +456,7 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Group</object>
+        <outputReference>rec_SDR_NA</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>DeveloperName</queriedFields>
         <storeOutputAutomatically>false</storeOutputAutomatically>
@@ -486,6 +487,7 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Group</object>
+        <outputReference>rec_Senior_AE_EMEA</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>DeveloperName</queriedFields>
         <storeOutputAutomatically>false</storeOutputAutomatically>
@@ -516,6 +518,7 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Group</object>
+        <outputReference>rec_SDR_EMEA</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>DeveloperName</queriedFields>
         <storeOutputAutomatically>false</storeOutputAutomatically>
@@ -546,6 +549,7 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Group</object>
+        <outputReference>rec_APAC_Unrouted</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>DeveloperName</queriedFields>
         <storeOutputAutomatically>false</storeOutputAutomatically>
@@ -561,4 +565,44 @@
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Draft</status>
+    <variables>
+        <name>rec_APAC_Unrouted</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>rec_SDR_EMEA</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>rec_SDR_NA</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>rec_Senior_AE_EMEA</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>rec_Senior_AE_NA</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
 </Flow>
