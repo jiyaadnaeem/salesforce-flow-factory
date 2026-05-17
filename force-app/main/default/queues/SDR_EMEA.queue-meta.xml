@@ -2,7 +2,7 @@
 <Queue xmlns="http://soap.sforce.com/2006/04/metadata">
     <doesSendEmailToMembers>false</doesSendEmailToMembers>
     <name>SDR EMEA</name>
-    <supportedObjects>
-        <object>Lead</object>
-    </supportedObjects>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
 </Queue>
