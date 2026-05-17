@@ -48,7 +48,7 @@ A Claude Code project for generating, validating, and deploying Salesforce Flows
 
 ### 3. Element design — 20 pts
 
-- Alphabetical element grouping inside `<Flow>` (assignments → decisions → loops → recordLookups → recordUpdates → start → status → variables). (5)
+- Same-type elements grouped consecutively; groups ordered alphabetically by type (see gotcha #5 for full type ordering). (5)
 - `$Record` used directly in record-triggered flows — never looped. (5)
 - Two-step pattern for parent relationships (no `Parent.Field` in `recordLookups`). (5)
 - No hardcoded record IDs — always look up by `DeveloperName` / `Name`. (5)
@@ -78,7 +78,7 @@ A Claude Code project for generating, validating, and deploying Salesforce Flows
 2. **No relationship traversal** in `recordLookups` — Flow XML cannot do `Parent.Field`. Use two lookups: get child by ID, then get parent by ID.
 3. **`$Record` is a single record** in record-triggered flows. Never wrap it in a loop.
 4. **Never combine** `<storeOutputAutomatically>` AND `<outputReference>` on the same element.
-5. **Alphabetical element ordering** inside `<Flow>` is mandatory. Out-of-order elements cause deploy failures with cryptic errors.
+5. **Same-type element grouping** is mandatory: every `<assignments>` block must be consecutive, every `<decisions>` block must be consecutive, etc. Then groups themselves appear in alphabetical type order. Two `<assignments>` blocks separated by a `<decisions>` block will fail with a cryptic "Element X is duplicated at this location" error. Canonical type order: `assignments`, `constants`, `decisions`, `description`, `environments`, `formulas`, `interviewLabel`, `label`, `loops`, `processMetadataValues`, `processType`, `recordCreates`, `recordDeletes`, `recordLookups`, `recordUpdates`, `runInMode`, `screens`, `start`, `status`, `subflows`, `textTemplates`, `variables`, `waits`.
 6. **Fault connectors must point to a different element** — never self-reference.
 7. **`<subflows>` cannot have `<faultConnector>`** — handle faults inside the subflow.
 8. **`<start>` must have a `<connector>`** to at least one element. Otherwise nothing runs.
