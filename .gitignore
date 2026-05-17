@@ -1,3 +1,4 @@
 node_modules/
 .sfdx/
+.sf/
 .DS_Store
