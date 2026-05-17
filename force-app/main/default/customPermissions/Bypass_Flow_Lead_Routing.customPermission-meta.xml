@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Users/Profiles with this custom permission skip the Lead_BeforeSave_GeoScoreRouting flow. Used by data loads, integration users, and Admins running back-fills.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Flow: Lead Routing</label>
+</CustomPermission>

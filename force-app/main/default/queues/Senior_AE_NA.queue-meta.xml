@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <name>Senior AE NA</name>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <queueSortOrder>1</queueSortOrder>
+    <queueRoutingConfig>false</queueRoutingConfig>
+    <queueMembers>
+        <publicGroups></publicGroups>
+    </queueMembers>
+    <supportedObjects>
+        <object>Lead</object>
+    </supportedObjects>
+</Queue>
