@@ -3,7 +3,6 @@
     <name>SDR NA</name>
     <doesSendEmailToMembers>false</doesSendEmailToMembers>
     <queueSortOrder>2</queueSortOrder>
-    <queueRoutingConfig>false</queueRoutingConfig>
     <supportedObjects>
         <object>Lead</object>
     </supportedObjects>

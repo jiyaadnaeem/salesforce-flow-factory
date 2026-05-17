@@ -3,7 +3,6 @@
     <name>Senior AE EMEA</name>
     <doesSendEmailToMembers>false</doesSendEmailToMembers>
     <queueSortOrder>3</queueSortOrder>
-    <queueRoutingConfig>false</queueRoutingConfig>
     <supportedObjects>
         <object>Lead</object>
     </supportedObjects>

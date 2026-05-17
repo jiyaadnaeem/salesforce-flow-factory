@@ -3,10 +3,6 @@
     <name>Senior AE NA</name>
     <doesSendEmailToMembers>false</doesSendEmailToMembers>
     <queueSortOrder>1</queueSortOrder>
-    <queueRoutingConfig>false</queueRoutingConfig>
-    <queueMembers>
-        <publicGroups></publicGroups>
-    </queueMembers>
     <supportedObjects>
         <object>Lead</object>
     </supportedObjects>
