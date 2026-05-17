@@ -2,7 +2,6 @@
 <Queue xmlns="http://soap.sforce.com/2006/04/metadata">
     <name>Senior AE NA</name>
     <doesSendEmailToMembers>false</doesSendEmailToMembers>
-    <queueSortOrder>1</queueSortOrder>
     <supportedObjects>
         <object>Lead</object>
     </supportedObjects>
