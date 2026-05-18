@@ -66,13 +66,33 @@
             </value>
         </assignmentItems>
     </assignments>
+    <assignments>
+        <name>Log_Routing_Error</name>
+        <label>Log Routing Error</label>
+        <locationX>900</locationX>
+        <locationY>500</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Routing_Error__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Routing_Error_Message__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Queue lookup failed during routing. Check queue DeveloperNames or Lead_Routing_Config__mdt.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
     <decisions>
         <name>Check_Bypass</name>
         <label>Check Bypass Permission</label>
         <locationX>350</locationX>
         <locationY>150</locationY>
         <defaultConnector>
-            <targetReference>Get_Senior_AE_NA</targetReference>
+            <targetReference>Get_Score_Threshold</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No - proceed to routing</defaultConnectorLabel>
         <rules>
@@ -94,7 +114,7 @@
         <locationX>350</locationX>
         <locationY>450</locationY>
         <defaultConnector>
-            <targetReference>Assign_APAC_Unrouted</targetReference>
+            <targetReference>Get_APAC_Unrouted</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>APAC / Unrouted</defaultConnectorLabel>
         <rules>
@@ -139,11 +159,11 @@
                 <leftValueReference>$Record.Lead_Score__c</leftValueReference>
                 <operator>GreaterThanOrEqualTo</operator>
                 <rightValue>
-                    <numberValue>75.0</numberValue>
+                    <elementReference>rec_Score_Threshold.Score_Threshold__c</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Senior_AE_NA</targetReference>
+                <targetReference>Get_Senior_AE_NA</targetReference>
             </connector>
             <label>NA + Score GTE 75</label>
         </rules>
@@ -186,7 +206,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_SDR_NA</targetReference>
+                <targetReference>Get_SDR_NA</targetReference>
             </connector>
             <label>NA - any score below 75</label>
         </rules>
@@ -281,11 +301,11 @@
                 <leftValueReference>$Record.Lead_Score__c</leftValueReference>
                 <operator>GreaterThanOrEqualTo</operator>
                 <rightValue>
-                    <numberValue>75.0</numberValue>
+                    <elementReference>rec_Score_Threshold.Score_Threshold__c</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Senior_AE_EMEA</targetReference>
+                <targetReference>Get_Senior_AE_EMEA</targetReference>
             </connector>
             <label>EMEA + Score GTE 75</label>
         </rules>
@@ -377,7 +397,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_SDR_EMEA</targetReference>
+                <targetReference>Get_SDR_EMEA</targetReference>
             </connector>
             <label>EMEA - any score below 75</label>
         </rules>
@@ -403,11 +423,14 @@
         <name>Get_Senior_AE_NA</name>
         <label>Get Senior AE NA Queue</label>
         <locationX>50</locationX>
-        <locationY>300</locationY>
+        <locationY>500</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_SDR_NA</targetReference>
+            <targetReference>Assign_Senior_AE_NA</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Log_Routing_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -434,11 +457,14 @@
         <name>Get_SDR_NA</name>
         <label>Get SDR NA Queue</label>
         <locationX>200</locationX>
-        <locationY>300</locationY>
+        <locationY>500</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Senior_AE_EMEA</targetReference>
+            <targetReference>Assign_SDR_NA</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Log_Routing_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -462,14 +488,44 @@
         <storeOutputAutomatically>false</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Score_Threshold</name>
+        <label>Get Score Threshold</label>
+        <locationX>350</locationX>
+        <locationY>250</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Route_Lead</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Log_Routing_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Default</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead_Routing_Config__mdt</object>
+        <outputReference>rec_Score_Threshold</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Score_Threshold__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Senior_AE_EMEA</name>
         <label>Get Senior AE EMEA Queue</label>
         <locationX>350</locationX>
-        <locationY>300</locationY>
+        <locationY>500</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_SDR_EMEA</targetReference>
+            <targetReference>Assign_Senior_AE_EMEA</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Log_Routing_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -496,11 +552,14 @@
         <name>Get_SDR_EMEA</name>
         <label>Get SDR EMEA Queue</label>
         <locationX>500</locationX>
-        <locationY>300</locationY>
+        <locationY>500</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_APAC_Unrouted</targetReference>
+            <targetReference>Assign_SDR_EMEA</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Log_Routing_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -527,11 +586,14 @@
         <name>Get_APAC_Unrouted</name>
         <label>Get APAC Unrouted Queue</label>
         <locationX>650</locationX>
-        <locationY>300</locationY>
+        <locationY>500</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Route_Lead</targetReference>
+            <targetReference>Assign_APAC_Unrouted</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Log_Routing_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -560,11 +622,12 @@
         <connector>
             <targetReference>Check_Bypass</targetReference>
         </connector>
+        <filterFormula>OR(ISNEW(), ISCHANGED({!$Record.Country}), ISCHANGED({!$Record.Lead_Score__c}))</filterFormula>
         <object>Lead</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <variables>
         <name>rec_APAC_Unrouted</name>
         <dataType>SObject</dataType>
@@ -588,6 +651,14 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>rec_Score_Threshold</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Lead_Routing_Config__mdt</objectType>
     </variables>
     <variables>
         <name>rec_Senior_AE_EMEA</name>
