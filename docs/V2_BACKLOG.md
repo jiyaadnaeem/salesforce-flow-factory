@@ -8,7 +8,7 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 
 ## V2 work items
 
-### 1. Bulk safety: collapse 5 recordLookups into 1 — **highest impact**
+### 1. Bulk safety: collapse 5 recordLookups into 1 — **highest impact** — DONE (b564a66)
 
 **Problem:** The Flow runs 5 `Get Records` on the `Group` object per Lead (one per queue). With 251+ Leads in a single DML transaction this hits the governor limit (`Too many SOQL queries: 101`) and the entire batch fails.
 
@@ -16,7 +16,7 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 
 **Rubric impact:** Bulk safety 15→20, plus Bypass+governance 13→16 (Custom Metadata for config).
 
-### 2. Entry conditions on `<start>`
+### 2. Entry conditions on `<start>` — DONE (b564a66)
 
 **Problem:** The Flow fires on every Lead save (insert + every update), even when `Country` and `Lead_Score__c` didn't change. Wasteful for the typical "edit a phone number, save Lead" workflow.
 
@@ -24,7 +24,7 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 
 **Rubric impact:** Trigger correctness 17→20.
 
-### 3. Fault paths on the recordLookups
+### 3. Fault paths on the recordLookups — DONE (b564a66)
 
 **Problem:** None of the 5 recordLookups have `<faultConnector>`. If a queue lookup fails (e.g., queue deleted, DeveloperName changed), the Flow throws an unhandled exception and the Lead save fails with a cryptic error.
 
@@ -32,7 +32,7 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 
 **Rubric impact:** Error handling 10→15.
 
-### 4. Permission set for `Lead_Score__c` field-level security
+### 4. Permission set for `Lead_Score__c` field-level security — DONE (689b19b)
 
 **Problem:** Discovered during Task 11 verification — `Lead_Score__c` deployed cleanly but System Administrator didn't auto-get FLS. Insert via `sf data create` returned `INVALID_FIELD` until FLS was manually granted. Non-admin users will have the same issue.
 
@@ -40,7 +40,7 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 
 **Rubric impact:** Out of rubric scope but production-blocking for non-admin users.
 
-### 5. Document Draft→Active deploy lifecycle
+### 5. Document Draft→Active deploy lifecycle — DONE (1468a21)
 
 **Problem:** The plan and CLAUDE.md describe the Draft-first pattern but the project itself doesn't have a `DEPLOY.md` or equivalent showing the actual two-step `sf project deploy` commands used. Future maintainers re-deploying after edits will have to reverse-engineer the procedure.
 
@@ -48,7 +48,7 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 
 **Rubric impact:** Naming + activation 14→15.
 
-### 6. Persist test scenarios
+### 6. Persist test scenarios — DONE (1468a21)
 
 **Problem:** The 3 test Lead scenarios (US/80, UK/50, JP/90 → expected queues) live in the LinkedIn draft and in conversation history, but not as repeatable test fixtures.
 
@@ -80,3 +80,30 @@ Full scoring breakdown in [`lead-routing-rubric-score.md`](./lead-routing-rubric
 - Item 6 (test scenarios doc): ~15 min
 
 **Total: ~3.5 hours.** Roughly the same as the V1 build itself.
+
+---
+
+## Status (2026-05-18): COMPLETE
+
+All 6 items implemented. V2 deployed to `salesforce-dev`, active version 2. Self-scored 110/110.
+
+| Item | Status | Commit |
+|---|---|---|
+| 1. Bulk safety: DML on path | DONE | b564a66 |
+| 2. Entry conditions on `<start>` | DONE | b564a66 |
+| 3. Fault paths on recordLookups | DONE | b564a66 |
+| 4. Permission set wrapper | DONE | 689b19b |
+| 5. DEPLOY.md | DONE | 1468a21 |
+| 6. Test scenarios doc | DONE | 1468a21 |
+
+## Lessons learned
+
+1. **DML belongs on the decision branch, not before the decision.** V1 ran 5 Get Records pre-decision; V2 moves each onto the branch that needs it. Net: 1 SOQL per Lead vs 5. This is now a top-level rule in CLAUDE.md (Bulk Safety rubric item #4 + Safety rules). Credit user feedback (2026-05-18) for the architectural realization.
+
+2. **CMDT seed records need `xmlns:xsd`.** The root `<CustomMetadata>` element must declare `xmlns:xsd="http://www.w3.org/2001/XMLSchema"` in addition to `xmlns:xsi`. Without it, Salesforce returns `UNKNOWN_EXCEPTION` with no useful detail.
+
+3. **CMDT object + record can't deploy in the same call.** Split into two deploys: object/field first, then `customMetadata/` directory.
+
+4. **`sf data import bulk` requires LF line endings.** Python's default `csv.writer` writes CRLF on macOS/Linux. Pre-process with `tr -d '\r'` and pass `--line-ending LF` to be explicit.
+
+5. **A Draft Flow does NOT fire on save.** The literal "deploy Draft → verify → activate" pattern requires either Apex test scaffolding or a sandbox with the previous version active. In dev orgs, activate immediately and verify with test records.
