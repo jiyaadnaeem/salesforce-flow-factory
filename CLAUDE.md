@@ -44,7 +44,7 @@ A Claude Code project for generating, validating, and deploying Salesforce Flows
 - No DML inside loops. (5)
 - No Get Records inside loops. (5)
 - Mental test with 251+ records: would it hit governor limits? (5)
-- Transform used instead of loops when shaping collections. (5)
+- DML/Get Records live on the decision branch that needs them, NOT before the decision. Only the executed path incurs the cost. (5)
 
 ### 3. Element design — 20 pts
 
@@ -103,6 +103,7 @@ A Claude Code project for generating, validating, and deploying Salesforce Flows
 - **Never** hardcode an OwnerId / queue ID — always look up by `DeveloperName`.
 - **Never** deploy a Flow without scoring ≥88 against the rubric above.
 - **Never** delete a Flow in prod without snapshotting metadata first.
+- **Never** place `Get Records` or DML before a Decision that determines whether it's needed. Push it onto the branch that needs it.
 
 ## Templates available
 
