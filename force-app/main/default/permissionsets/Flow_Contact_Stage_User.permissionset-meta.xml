@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>FLS on Contact_Stage__c field used by the Opportunity_AfterSave_ContactStageCustomer flow. Does NOT grant the bypass custom permission — see Flow_Factory_Bypass permission set for that.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Flow Contact Stage User</label>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Contact.Contact_Stage__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+</PermissionSet>
